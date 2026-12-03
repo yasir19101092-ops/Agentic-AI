@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Quizly — Agentic AI Quiz</title>
+<meta name="description" content="A 10-question Agentic AI quiz with four options per question, scored out of 100." />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<div class="app">
+  <div class="brand">
+    <div class="logo">◆</div>
+    <span>QUIZLY</span>
+  </div>
+
+  <div class="card">
+
+    <!-- ============ START ============ -->
+    <section class="screen active" id="screen-start">
+      <div class="start-badge">● Agentic AI</div>
+      <h1>How well do you know<br><span class="grad">AI agents?</span></h1>
+      <p class="lead">
+        Ten questions on agentic AI — planning, tools, memory and multi-agent systems.
+        Every correct answer is worth 10 points. Choose wisely.
+      </p>
+
+      <div class="facts">
+        <div class="fact"><b>10</b><span>Questions</span></div>
+        <div class="fact"><b>4</b><span>Options each</span></div>
+        <div class="fact"><b>100</b><span>Points max</span></div>
+      </div>
+
+      <button class="btn" id="btn-start">Start the quiz →</button>
+      <p class="hint">Tip: use <kbd>1</kbd>–<kbd>4</kbd> to answer and <kbd>Enter</kbd> to continue.</p>
+    </section>
+
+    <!-- ============ QUIZ ============ -->
+    <section class="screen" id="screen-quiz">
+      <div class="quiz-top">
+        <div class="counter">Question <b><span id="q-number">1</span> / <span id="q-total">10</span></b></div>
+        <div class="pill" id="q-points">10 pts</div>
+      </div>
+      <div class="progress"><div id="progress-bar"></div></div>
+
+      <h2 class="question" id="question-text"></h2>
+      <div class="options" id="options" role="group" aria-label="Answer options"></div>
+
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+
+      <div class="quiz-actions">
+        <button class="btn" id="btn-next" disabled>Next question</button>
+      </div>
+    </section>
+
+    <!-- ============ RESULT ============ -->
+    <section class="screen" id="screen-result">
+      <div class="result-head">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#7c5cff"/>
+                <stop offset="100%" stop-color="#35d0a0"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring-bg" cx="100" cy="100" r="88"/>
+            <circle class="ring-value" id="ring-value" cx="100" cy="100" r="88"/>
+          </svg>
+          <div class="ring-center">
+            <div>
+              <div class="score"><span id="result-score">0</span></div>
+              <span class="outof">OUT OF 100</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-copy">
+          <h2 id="result-title">Nice work!</h2>
+          <p id="result-message"></p>
+          <div class="stats">
+            <div class="stat good">✓ <span id="stat-correct">0</span> correct</div>
+            <div class="stat bad">✗ <span id="stat-wrong">0</span> wrong</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <p class="review-title">Answer review</p>
+      <ul class="review" id="review"></ul>
+
+      <div class="result-actions">
+        <button class="btn" id="btn-again">Play again</button>
+        <button class="btn ghost" id="btn-home">Back to start</button>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script src="js/questions.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
